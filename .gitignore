@@ -1,0 +1,105 @@
+# =============================================
+# Java / Maven
+# =============================================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# Maven wrapper
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# =============================================
+# Spring Boot
+# =============================================
+*.log
+spring-shell.log
+
+# =============================================
+# IDE - IntelliJ IDEA
+# =============================================
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# IDE - Eclipse
+.classpath
+.project
+.settings/
+bin/
+
+# IDE - VS Code
+.vscode/
+
+# IDE - NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# =============================================
+# Docker
+# =============================================
+# Keep docker-compose.yml and Dockerfiles tracked
+# Ignore local override files
+docker-compose.override.yml
+docker-compose.local.yml
+
+# =============================================
+# Environment variables
+# =============================================
+.env
+.env.local
+.env.*.local
+*.env
+
+# =============================================
+# Node.js (client dependencies if added later)
+# =============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# =============================================
+# Python (tooling)
+# =============================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.Python
+*.egg-info/
+
+# =============================================
+# OS generated
+# =============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# =============================================
+# Misc
+# =============================================
+*.swp
+*.swo
+*~
+.cache/

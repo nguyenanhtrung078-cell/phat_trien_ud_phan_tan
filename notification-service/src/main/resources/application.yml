@@ -1,0 +1,26 @@
+server:
+  port: 8083
+
+spring:
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 1000
+          max-attempts: 3
+
+rabbitmq:
+  exchange: order.exchange
+  queue:
+    order-status: order.status.queue
+  routing-key:
+    order-status: order.status
+
+logging:
+  level:
+    com.notificationservice: DEBUG
