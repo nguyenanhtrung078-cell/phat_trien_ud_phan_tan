@@ -37,8 +37,20 @@ public class NotificationController {
     public NotificationPayload onSubscribe() {
         return NotificationPayload.builder()
                 .type("CONNECTED")
-                .message("Connected to Notification Service. Listening for order updates...")
+                .message("Connected to Notification Service (broadcast). Listening for order updates...")
                 .timestamp(LocalDateTime.now())
                 .build();
+    }
+
+    // Client can join a specific orderId group via /app/subscribe/{orderId}
+    @MessageMapping("/subscribe/{orderId}")
+    public void onSubscribeOrder(@org.springframework.messaging.handler.annotation.DestinationVariable Long orderId) {
+        NotificationPayload ack = NotificationPayload.builder()
+                .orderId(orderId)
+                .type("CONNECTED")
+                .message("Subscribed to real-time updates for Order ID #" + orderId)
+                .timestamp(LocalDateTime.now())
+                .build();
+        messagingTemplate.convertAndSend("/topic/orders/" + orderId, ack);
     }
 }

@@ -41,6 +41,9 @@ public class Order {
     @Column
     private String notes;
 
+    @Column(length = 500)
+    private String errorMessage;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @Builder.Default
     private List<OrderItem> items = new ArrayList<>();
@@ -53,7 +56,7 @@ public class Order {
 
     @PrePersist
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+        if (createdAt == null) createdAt = LocalDateTime.now();
         updatedAt = LocalDateTime.now();
         if (status == null) status = OrderStatus.PENDING;
     }

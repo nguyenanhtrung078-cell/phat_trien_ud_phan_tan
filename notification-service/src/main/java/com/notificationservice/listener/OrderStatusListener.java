@@ -31,17 +31,28 @@ public class OrderStatusListener {
                 .status(statusMessage.getNewStatus())
                 .previousStatus(statusMessage.getOldStatus())
                 .message(statusMessage.getMessage())
+                .errorMessage(statusMessage.getErrorMessage())
                 .type(type)
+                .updatedAt(statusMessage.getUpdatedAt() != null ? statusMessage.getUpdatedAt() : statusMessage.getTimestamp())
                 .timestamp(statusMessage.getTimestamp())
                 .build();
 
-        // Broadcast to ALL subscribers
+        // 1. Broadcast to ALL subscribers
         messagingTemplate.convertAndSend("/topic/order-status", payload);
-        log.info("[Notification] Pushed to /topic/order-status for order: {}", statusMessage.getOrderCode());
+        log.info("[Notification] Pushed to /topic/order-status for orderId={} ({})",
+                statusMessage.getOrderId(), statusMessage.getOrderCode());
 
-        // Also push to per-order topic (clients can subscribe to specific order)
-        messagingTemplate.convertAndSend("/topic/order/" + statusMessage.getOrderCode(), payload);
-        log.info("[Notification] Pushed to /topic/order/{}", statusMessage.getOrderCode());
+        // 2. Push to orderId-specific group/channel
+        if (statusMessage.getOrderId() != null) {
+            messagingTemplate.convertAndSend("/topic/orders/" + statusMessage.getOrderId(), payload);
+            log.info("[Notification] Pushed to /topic/orders/{}", statusMessage.getOrderId());
+        }
+
+        // 3. Push to orderCode-specific group/channel
+        if (statusMessage.getOrderCode() != null) {
+            messagingTemplate.convertAndSend("/topic/order/" + statusMessage.getOrderCode(), payload);
+            log.info("[Notification] Pushed to /topic/order/{}", statusMessage.getOrderCode());
+        }
     }
 
     private String resolveType(String status) {

@@ -3,6 +3,7 @@ package com.orderapi.dto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.Data;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -20,6 +21,8 @@ public class CreateOrderRequest {
     private List<OrderItemRequest> items;
 
     private String notes;
+
+    private LocalDateTime createdAt;
 
     @Data
     public static class OrderItemRequest {

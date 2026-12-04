@@ -95,12 +95,12 @@ Exchange: `order.exchange` (TopicExchange, durable)
 ## REST API Endpoints
 
 ```
-POST   /api/orders          - Tạo đơn hàng mới
-GET    /api/orders          - Lấy danh sách đơn hàng
-GET    /api/orders/{id}     - Chi tiết đơn hàng theo ID
-GET    /api/orders/code/{code} - Chi tiết theo mã đơn
+POST   /orders               - Tạo đơn hàng mới (alias: /api/orders)
+GET    /orders               - Lấy danh sách đơn hàng (alias: /api/orders)
+GET    /orders/{id}          - Chi tiết đơn hàng theo ID (alias: /api/orders/{id})
+GET    /orders/code/{code}   - Chi tiết theo mã đơn
 
-GET    /api/orders/health   - Health check
+GET    /orders/health        - Health check
 ```
 
 ### Create Order — Request Body
@@ -116,12 +116,14 @@ GET    /api/orders/health   - Health check
 }
 ```
 
-### WebSocket (STOMP)
+### WebSocket (STOMP / SignalR equivalent)
 ```
 Endpoint:  ws://localhost:8083/ws  (with SockJS fallback)
-Subscribe: /topic/order-status    (tất cả cập nhật)
-           /topic/order/{code}    (đơn hàng cụ thể)
-Send:      /app/subscribe         (nhận welcome message)
+Subscribe: /topic/order-status     (broadcast tất cả cập nhật)
+           /topic/orders/{orderId} (theo dõi theo orderId)
+           /topic/order/{code}     (theo dõi theo mã đơn)
+Send:      /app/subscribe          (xác nhận broadcast)
+           /app/subscribe/{orderId}(xác nhận theo dõi theo orderId)
 ```
 
 ## Order Status Flow

@@ -33,6 +33,9 @@ public class Order {
     @Column
     private String notes;
 
+    @Column(length = 500)
+    private String errorMessage;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

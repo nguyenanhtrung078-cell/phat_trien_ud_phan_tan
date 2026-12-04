@@ -15,7 +15,7 @@ import java.util.Map;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/orders")
+@RequestMapping({"/orders", "/api/orders"})
 @RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class OrderController {
@@ -24,7 +24,7 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<OrderResponse> createOrder(@Valid @RequestBody CreateOrderRequest request) {
-        log.info("POST /api/orders - customer: {}", request.getCustomerName());
+        log.info("POST /orders - customer: {}", request.getCustomerName());
         OrderResponse response = orderService.createOrder(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }

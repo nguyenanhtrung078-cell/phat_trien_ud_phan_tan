@@ -12,6 +12,8 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -59,6 +61,7 @@ public class OrderService {
                 .status(Order.OrderStatus.PENDING)
                 .totalAmount(totalAmount)
                 .notes(request.getNotes())
+                .createdAt(request.getCreatedAt() != null ? request.getCreatedAt() : LocalDateTime.now())
                 .build();
 
         order = orderRepository.save(order);
@@ -70,12 +73,22 @@ public class OrderService {
         order.getItems().addAll(items);
         order = orderRepository.save(order);
 
-        log.info("Order created: {} with status PENDING", order.getOrderCode());
+        log.info("Order created: {} (id={}) with status PENDING", order.getOrderCode(), order.getId());
 
-        // Publish to RabbitMQ
+        // Publish to RabbitMQ only after the DB transaction commits so Worker sees the saved row
         OrderMessage message = buildOrderMessage(order);
-        rabbitTemplate.convertAndSend(exchange, orderCreatedRoutingKey, message);
-        log.info("Order message published to RabbitMQ: {}", order.getOrderCode());
+        if (TransactionSynchronizationManager.isActualTransactionActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    rabbitTemplate.convertAndSend(exchange, orderCreatedRoutingKey, message);
+                    log.info("Order message published to RabbitMQ after commit: {}", message.getOrderCode());
+                }
+            });
+        } else {
+            rabbitTemplate.convertAndSend(exchange, orderCreatedRoutingKey, message);
+            log.info("Order message published to RabbitMQ: {}", message.getOrderCode());
+        }
 
         return OrderResponse.from(order);
     }

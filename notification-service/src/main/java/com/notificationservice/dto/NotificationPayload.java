@@ -17,6 +17,8 @@ public class NotificationPayload {
     private String status;
     private String previousStatus;
     private String message;
+    private String errorMessage;
     private String type;
+    private LocalDateTime updatedAt;
     private LocalDateTime timestamp;
 }

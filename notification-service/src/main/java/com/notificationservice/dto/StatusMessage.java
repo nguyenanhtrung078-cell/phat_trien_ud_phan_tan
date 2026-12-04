@@ -20,5 +20,7 @@ public class StatusMessage {
     private String oldStatus;
     private String newStatus;
     private String message;
+    private String errorMessage;
+    private LocalDateTime updatedAt;
     private LocalDateTime timestamp;
 }

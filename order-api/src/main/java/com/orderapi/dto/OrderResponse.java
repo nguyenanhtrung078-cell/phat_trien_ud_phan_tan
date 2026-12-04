@@ -19,6 +19,7 @@ public class OrderResponse {
     private String status;
     private BigDecimal totalAmount;
     private String notes;
+    private String errorMessage;
     private List<OrderItemResponse> items;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
@@ -32,6 +33,7 @@ public class OrderResponse {
                 .status(order.getStatus().name())
                 .totalAmount(order.getTotalAmount())
                 .notes(order.getNotes())
+                .errorMessage(order.getErrorMessage())
                 .items(order.getItems().stream().map(OrderItemResponse::from).collect(Collectors.toList()))
                 .createdAt(order.getCreatedAt())
                 .updatedAt(order.getUpdatedAt())
